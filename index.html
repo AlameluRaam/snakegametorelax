@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#1e1e1e"/>
+  <title>Friendsy Snake — Cozy Couch Edition</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/icon-192.png">
+  <meta name="description" content="A cozy, coffeehouse-vibe Snake with obstacles, power-ups, and speed boosts. Installable PWA, works offline." />
+  <style>
+    html, body { height: 100%; margin: 0; background:#151515; color:#f5f5f5; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, Apple Color Emoji, Segoe UI Emoji; }
+    .wrap { display:grid; place-items:center; height:100%; padding:16px; }
+    .card { width:min(92vw, 920px); background:#1e1e1e; border:1px solid #2b2b2b; border-radius:20px; box-shadow:0 10px 40px rgba(0,0,0,.35); padding:18px; }
+    h1 { margin:0 0 8px; font-weight:800; letter-spacing:0.3px; }
+    .sub { opacity:0.8; margin-bottom:16px; }
+    .grid { display:grid; grid-template-columns:1fr; gap:14px; }
+    canvas { width:100%; height:auto; image-rendering: pixelated; border-radius:16px; background: repeating-linear-gradient(135deg, #202020 0 12px, #1b1b1b 12px 24px); }
+    .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; }
+    .btn { background:#2b2b2b; border:1px solid #3b3b3b; padding:10px 14px; border-radius:12px; cursor:pointer; color:#f5f5f5; }
+    .btn:hover { background:#333; }
+    .pill { font-size:14px; padding:6px 10px; border-radius:999px; border:1px dashed #555; color:#ddd; }
+    .k { background:#232323; padding:3px 9px; border-radius:8px; border:1px solid #3a3a3a; margin-left:6px; }
+    .legend { display:flex; gap:10px; flex-wrap:wrap; }
+    .legend .item { display:flex; align-items:center; gap:8px; }
+    .dot { width:14px; height:14px; border-radius:4px; }
+    footer { opacity:0.7; font-size:12px; margin-top:10px; text-align:center; }
+    @media (max-width:600px){ .row { gap:6px } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Friendsy Snake <span class="pill">PWA</span></h1>
+      <div class="sub">A cozy coffeehouse vibe take on Snake — with obstacles, power-ups, speed boosts, and gentle lo-fi background music. No third‑party assets, fully offline.</div>
+      <div class="grid">
+        <canvas id="game" width="900" height="600" aria-label="Snake game canvas" role="img"></canvas>
+        <div class="row">
+          <div class="legend">
+            <div class="item"><span class="dot" style="background:#52e283"></span> Food (+1)</div>
+            <div class="item"><span class="dot" style="background:#ffac3d"></span> Boost (faster)</div>
+            <div class="item"><span class="dot" style="background:#3db7ff"></span> Slow-mo (safer)</div>
+            <div class="item"><span class="dot" style="background:#d86dff"></span> Ghost (through walls)</div>
+            <div class="item"><span class="dot" style="background:#ff5f7a"></span> Multiplier (x2 score)</div>
+          </div>
+          <div>
+            <button id="playPause" class="btn">Play / Pause</button>
+            <button id="reset" class="btn">Reset</button>
+            <button id="install" class="btn" hidden>Install</button>
+            <span class="pill">Move: <span class="k">WASD</span> or <span class="k">Arrows</span> • Touch: Swipe</span>
+          </div>
+        </div>
+      </div>
+      <footer>Made for fun. This project nods to 90s coffeehouse vibes without using any trademarked logos or media.</footer>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(console.error);
+      });
+    }
+  </script>
+</body>
+</html>

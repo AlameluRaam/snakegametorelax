@@ -1,0 +1,4 @@
+/* Minimal styling — canvas scales responsively */
+:root{
+  --grid: 30px;
+}
